@@ -1,0 +1,139 @@
+module ID_stage(
+    input clk, rst,
+    //Input from Fetch stage
+    input [31:0] InstrF,
+    input [31:0] ResultWB,
+    input [31:0] PCPlus4F,
+    input [31:0] PCF,
+
+    //Input from Hazard Unit
+    input FlushE,
+    
+    //Inputs from Write back stage
+    input RegWriteWB,
+    input [4:0] D1addWB,
+
+    //Pipeline registers
+    output reg ALUSrcD,
+    output reg MemWriteD,
+    output reg [3:0] ALUControlD,
+    output reg JumpD,
+    output reg [1:0] ResultSrcD,
+    output reg RegWriteD,
+    output reg [31:0] Imm_valueD,
+    output reg [31:0] SrcA,
+    output reg [31:0] SrcB,
+    output reg BranchD,
+    output reg [4:0] S1addD, //Address of Source register 1 :Pipelined for handling data hazard
+    output reg [4:0] S2addD,  //Address of Source register 2 :Pipelined for handling data hazard
+    output reg [4:0] D1addD,   //Address of destination register : Sent for write back
+    output reg [31:0] PCPlus4D,  //Sending PCPlus4 for writing to return address (jal instruction)
+    output reg [31:0] PCD        //Sending PC to execute stage for incrementing it with immediate value
+    );
+
+
+//Connections
+wire [1:0] ImmSrc;
+
+//Pipeline register next values
+wire [31:0] SrcA_next;
+wire [31:0] SrcB_next;
+wire [31:0] Imm_value_next;
+wire ALUSrc;
+wire MemWrite;
+wire [3:0] ALUControl;
+wire MemtoReg;
+wire Jump;
+wire [1:0] ResultSrc;
+wire RegWrite;
+wire Branch;
+
+
+//Regfile
+regfile u_regfile(
+    .A1(InstrF[19:15]), //Source 1 address
+    .A2(InstrF[24:20]), //Source 2 address
+    .A3(D1addWB), //Destination address from the write back stage
+    .WD3(ResultWB),   //Write data from Write back stage
+    .RD1(SrcA_next),  
+    .RD2(SrcB_next),
+    .clk(clk),
+    .reset(rst),
+    .WE3(RegWriteWB) //Signal comes from the Write back stage
+    );
+
+//Extend unit
+extend u_extend(.instr(InstrF[31:7]),.immsrc(ImmSrc),.immext(Imm_value_next));
+
+//Control Unit
+control u_control(
+    .op(InstrF[6:0]),
+    .funct3(InstrF[14:12]),
+    .funct7b5(InstrF[30]),
+    .ImmSrc(ImmSrc),
+    .ResultSrc(ResultSrc),
+    .MemWrite(MemWrite), 
+    .ALUSrc(ALUSrc),
+    .RegWrite(RegWrite),
+    .ALUControl(ALUControl),
+    .Branch(Branch),
+    .Jump(Jump)
+    );
+
+//Update the pipeline registers
+always@(posedge clk or posedge rst) begin
+    if(rst) begin
+        SrcA <= 32'd0;
+        SrcB <= 32'd0;
+        Imm_valueD <= 32'd0;
+        ALUSrcD <= 1'd0;
+        JumpD <= 1'd0;
+        ResultSrcD <= 2'd0;
+        ALUControlD <= 4'd0;
+        BranchD <= 1'd0;
+        MemWriteD <= 1'd0;
+        S1addD <= 5'd0;
+        S2addD <= 5'd0;
+        D1addD <= 5'd0;
+        PCD <= 32'd0;
+        PCPlus4D <= 32'd0;
+    end
+    else begin
+        if(FlushE) begin
+            SrcA <= 32'd0;
+            SrcB <= 32'd0;
+            Imm_valueD <= 32'd0;
+            ALUSrcD <= 1'd0;
+            JumpD <= 1'd0;
+            ResultSrcD <= 2'd0;
+            ALUControlD <= 4'd0;
+            BranchD <= 1'd0;
+            MemWriteD <= 1'd0;
+            S1addD <= 5'd0;
+            S2addD <= 5'd0;
+            D1addD <= 5'd0;
+            PCD <= 32'd0;
+            PCPlus4D <= 32'd0;
+            RegWriteD <= 1'd0;
+        end
+        else begin
+            SrcA <= SrcA_next;
+            SrcB <= SrcB_next;
+            Imm_valueD <= Imm_value_next;
+            ALUSrcD <= ALUSrc;
+            JumpD <= Jump;
+            ResultSrcD <= ResultSrc;
+            ALUControlD <= ALUControl;
+            BranchD <= Branch;
+            MemWriteD <= MemWrite;
+            S1addD <= InstrF[19:15];
+            S2addD <= InstrF[24:20];
+            D1addD <= InstrF[11:7];
+            PCD <= PCF;
+            PCPlus4D <= PCPlus4F;
+            RegWriteD <= RegWrite;
+        end
+    end
+end
+
+endmodule: ID_stage
