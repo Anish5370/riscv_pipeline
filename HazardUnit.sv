@@ -1,4 +1,5 @@
 module HazardUnit(
+
     input logic [4:0] S1addD,
     input logic [4:0] S2addD, //This is the value combinationally routed from the fetched instruction
     input logic [4:0] S1addE,
@@ -30,7 +31,7 @@ always_comb begin
 //Data hazard
 //When there  is a RAW dependence, an instruction in the pipeline is writing to the register being sourced.
 if(((S1addE == D1addM) && RegWriteM) && (S1addE != 0)) begin
-    ForwardSrcA = 2'b10;
+    ForwardSrcA = 2'b01;
 end
 else if(((S1addE == D1addWB) && RegWriteWB) && (S1addE != 0)) begin
     ForwardSrcA = 2'b10;
@@ -40,7 +41,7 @@ else begin
 end
 
 if(((S2addE == D1addM) && RegWriteM) && (S2addE != 0)) begin
-    ForwardSrcB = 2'b10;
+    ForwardSrcB = 2'b01;
 end
 else if(((S2addE == D1addWB) && RegWriteWB) && (S2addE != 0)) begin
     ForwardSrcB = 2'b10;
@@ -51,7 +52,7 @@ end
 
 //Data Hazard
 //Stall for load instruction FIXME: Add Out of order execution after accessing memory becomes multicycle
-if(ResultSrcE1 && ((S1addD == D1addE)||(S2addD == D1addE))) begin
+if(ResultSrcE1 && ((S1addD == D1addWB)||(S2addD == D1addWB))) begin
     StallF = 1; //Stall the Fetch 
     StallD = 1; //Stall the Decode
 end
@@ -67,5 +68,7 @@ if(PCSrcE == 1) begin //Branch is taken
     FlushE = 1;
 end
 end
+
+
 
 endmodule

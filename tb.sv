@@ -8,7 +8,7 @@ initial
 begin
 $dumpfile("dump.vcd");     // Specify output file name
 $dumpvars(0,tb);
-reset = 1; # 22; reset = 0;#200;
+reset = 1; # 22; reset = 0;#400;
 $finish;
 end
 // generate clock to sequence tests

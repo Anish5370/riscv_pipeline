@@ -112,7 +112,7 @@ EX_stage u_EX_stage
     .ForwardSrcB(ForwardSrcB),
 
     //Forwarded Inputs
-    .ALUResultM(ALUResultForward),    //Result from M stage
+    .ALUResultM(ALUResultE),    //Result from M stage
     .RegFileResultWB(RegFileResultWB), //Result from WB stage
 
     //PC Register
@@ -129,6 +129,7 @@ EX_stage u_EX_stage
     //Sending mux select for PCTarget address
     .PCSrcE(PCSrcE),
 
+    //Src from the regfile
     .SrcA(SrcA),
     .SrcB(SrcB),
     //Pipeline Registers
@@ -150,6 +151,7 @@ wire [4:0] D1addM;
 wire [1:0] ResultSrcM;
 wire RegWriteM;
 wire [31:0] PCPlus4M;
+wire [31:0] ResultHazardUnit;
 
 MEM_stage u_MEM_stage(
     //Clk and reset
@@ -211,10 +213,10 @@ HazardUnit u_HazardUnit(
     .S2addD(InstrF[24:20]),
     .S1addE(S1addD),
     .S2addE(S2addD),
-    .D1addE(D1addE),
-    .D1addM(D1addM),
+    .D1addE(D1addD),
+    .D1addM(D1addE),
     .D1addWB(D1addWB),
-    .RegWriteM(RegWriteM),
+    .RegWriteM(RegWriteE),
     .RegWriteWB(RegWriteWB),
     .ResultSrcE1(ResultSrcE[0]),
     .PCSrcE(PCSrcE),

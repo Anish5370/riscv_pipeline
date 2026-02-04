@@ -117,8 +117,18 @@ always@(posedge clk or posedge rst) begin
             RegWriteD <= 1'd0;
         end
         else begin
-            SrcA <= SrcA_next;
-            SrcB <= SrcB_next;
+            if(RegWriteWB && InstrF[19:15] == D1addWB) begin
+                SrcA <= ResultWB;          //We are taking the value being currently written to the regfile as Src
+            end
+            else begin
+                SrcA <= SrcA_next;
+            end
+            if(RegWriteWB && InstrF[24:20] == D1addWB) begin
+                SrcB <= ResultWB;
+            end
+            else begin
+                SrcB <= SrcB_next;
+            end
             Imm_valueD <= Imm_value_next;
             ALUSrcD <= ALUSrc;
             JumpD <= Jump;
