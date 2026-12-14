@@ -13,9 +13,14 @@ reg [31:0] reg_mem [31:0];
 
 
 always @(posedge clk or posedge reset) begin
-
-      if(WE3)
+      if(WE3 && A3 != 5'd0)
         reg_mem[A3] <= WD3;
+      if(reset) begin
+        for(int i = 0; i<32; i=i+1) begin
+          reg_mem[i] <= 32'd0;
+        end
+      end
+
 end
 
 assign RD1 = reg_mem[A1];

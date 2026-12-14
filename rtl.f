@@ -1,5 +1,6 @@
 mux2.sv
 mux3.sv
+boxes.sv
 flopenr.sv
 flopr.sv
 regfile.sv
@@ -11,6 +12,7 @@ adder.sv
 control.sv
 ALU.sv
 extend.sv
+csr_file.sv
 HazardUnit.sv
 IF_stage.sv
 ID_stage.sv
@@ -26,3 +28,6 @@ tb.sv
 -Wall 
 --trace
 -Wno-UNUSEDSIGNAL
+-Wno-DECLFILENAME
+-Wno-UNDRIVEN
+-Wno-CASEINCOMPLETE

@@ -2,6 +2,6 @@ module imem(input logic [31:0] a,
 output logic [31:0] rd);
 logic [31:0] RAM[1023:0];
 initial
-$readmemh("riscvtest.txt",RAM);
+$readmemh("program.hex",RAM);
 assign rd = RAM[a[11:2]]; // word aligned
 endmodule

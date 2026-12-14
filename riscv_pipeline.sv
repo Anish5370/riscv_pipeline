@@ -10,9 +10,20 @@ wire StallF;
 
 wire RegWriteD;
 wire MemWriteD;
+wire [2:0] LoadControlD;
+wire [2:0] LoadControlE;
+wire [2:0] LoadControlM;
+wire MemReadD;
+wire MemReadE;
 wire BranchD;
 wire [3:0] ALUControlD;
 wire ALUSrcD;
+wire JALRD;
+wire AUIPCD;
+wire CSRAccessD;
+wire ECALLD;
+wire EBREAKD;
+wire MRETD;
 wire [1:0] ForwardSrcA;
 wire [1:0] ForwardSrcB;
 wire [31:0] ALUResultM;
@@ -31,6 +42,7 @@ wire [4:0] D1addE;
 wire [31:0] ResultWB;
 wire FlushE;
 wire [31:0] PCD;
+wire BranchNotD;
 
 IF_stage u_IF_stage
 (
@@ -63,7 +75,7 @@ ID_stage u_ID_stage(
     .PCF(PCF),
 
     //Input from Hazard Unit
-    .FlushE(FlushE),
+    .FlushE(FlushE | StallD), //StallD inserts the load-use bubble into ID/EX
     
     //Inputs from Write back stage
     .RegWriteWB(RegWriteWB), //Write enable for the regfile
@@ -73,6 +85,7 @@ ID_stage u_ID_stage(
     //Pipeline registers
     .ALUSrcD(ALUSrcD),
     .MemWriteD(MemWriteD),
+    .MemReadD(MemReadD),
     .ALUControlD(ALUControlD),
     .JumpD(JumpD),
     .ResultSrcD(ResultSrcD),
@@ -85,7 +98,15 @@ ID_stage u_ID_stage(
     .S2addD(S2addD),  //Address of Source register 2 :Pipelined for handling data hazard
     .D1addD(D1addD),   //Address of destination register : Sent for write back
     .PCPlus4D(PCPlus4D),  //Sending PCPlus4 for writing to return address (jal instruction)
-    .PCD(PCD)        //Sending PC to execute stage for incrementing it with immediate value
+    .PCD(PCD),        //Sending PC to execute stage for incrementing it with immediate value
+    .LoadControlD(LoadControlD),
+    .BranchNotD(BranchNotD),
+    .JALRD(JALRD),
+    .AUIPCD(AUIPCD),
+    .CSRAccessD(CSRAccessD),
+    .ECALLD(ECALLD),
+    .EBREAKD(EBREAKD),
+    .MRETD(MRETD)
     );
 
 wire [1:0] ResultSrcD;
@@ -101,18 +122,28 @@ EX_stage u_EX_stage
     //Control Signals
     .RegWriteD(RegWriteD),
     .MemWriteD(MemWriteD),
+    .MemReadD(MemReadD),
     .BranchD(BranchD),
     .ALUControlD(ALUControlD),
     .ALUSrcD(ALUSrcD),
     .ResultSrcD(ResultSrcD),
     .JumpD(JumpD),
+    .LoadControlD(LoadControlD),
+    .BranchNotD(BranchNotD),
+    .JALRD(JALRD),
+    .AUIPCD(AUIPCD),
+    .CSRAccessD(CSRAccessD),
+    .ECALLD(ECALLD),
+    .EBREAKD(EBREAKD),
+    .MRETD(MRETD),
+    .S1addD(S1addD),
 
     //Forwarding Select inputs from the Hazard Unit
     .ForwardSrcA(ForwardSrcA),
     .ForwardSrcB(ForwardSrcB),
 
     //Forwarded Inputs
-    .ALUResultM(ALUResultE),    //Result from M stage
+    .ALUResultM(ALUResultForward),    //Result from M stage
     .RegFileResultWB(RegFileResultWB), //Result from WB stage
 
     //PC Register
@@ -135,9 +166,11 @@ EX_stage u_EX_stage
     //Pipeline Registers
     .RegWriteE(RegWriteE),
     .MemWriteE(MemWriteE),
+    .MemReadE(MemReadE),
     .ResultSrcE(ResultSrcE),
     .ALUResultE(ALUResultE),
     .WriteDataE(WriteDataE),
+    .LoadControlE(LoadControlE),
     .PCPlus4E(PCPlus4E),
     .D1addE(D1addE),
     .FlushE(FlushE)
@@ -161,7 +194,10 @@ MEM_stage u_MEM_stage(
     //Control Signals
     .RegWriteE(RegWriteE),
     .MemWriteE(MemWriteE),
+    .MemReadE(MemReadE),
     .ResultSrcE(ResultSrcE),
+    .LoadControlE(LoadControlE),
+    .LoadControlM(LoadControlM),
 
     //ALU Output Result and Address
     .ALUResultE(ALUResultE),
@@ -201,6 +237,7 @@ WB_stage u_WB_stage(
     .ReadResultM(ReadResultM),
     .PCPlus4M(PCPlus4M),
     .D1addM(D1addM),
+    .LoadControlM(LoadControlM),
 
     //Result
     .RegFileResultWB(RegFileResultWB),
@@ -218,7 +255,7 @@ HazardUnit u_HazardUnit(
     .D1addWB(D1addWB),
     .RegWriteM(RegWriteE),
     .RegWriteWB(RegWriteWB),
-    .ResultSrcE1(ResultSrcE[0]),
+    .ResultSrcE1(ResultSrcD[0]),
     .PCSrcE(PCSrcE),
     .ForwardSrcA(ForwardSrcA),  //For selecting input source for ALU
     .ForwardSrcB(ForwardSrcB),  //For selecting input source for ALU

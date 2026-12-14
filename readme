@@ -1,0 +1,3 @@
+Compile instruction: verilator --binary -f rtl.f
+Run test: ./obj_dir/Vtb
+
