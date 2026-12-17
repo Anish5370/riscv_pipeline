@@ -80,6 +80,10 @@ case(ALUControl)
     4'b1010: begin
         ALUResult = c_sltu;
     end
+    //Greater than equal to
+    4'b1011:begin
+        ALUResult = (c_sub[WIDTH-1] == 0) ? 1 : 0;
+    end
     //Pass SrcB (used by LUI: rd = U-type immediate, SrcA is ignored)
     4'b0100: ALUResult = SrcB;
 

@@ -241,26 +241,6 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
     __Vtask_tb__DOT__run_test__22__cycle = 0;
     CData/*0:0*/ __Vtask_tb__DOT__run_test__22__done;
     __Vtask_tb__DOT__run_test__22__done = 0;
-    std::string __Vtask_tb__DOT__run_test__23__hex_file;
-    std::string __Vtask_tb__DOT__run_test__23__test_name;
-    IData/*31:0*/ __Vtask_tb__DOT__run_test__23__max_cycles;
-    __Vtask_tb__DOT__run_test__23__max_cycles = 0;
-    IData/*31:0*/ __Vtask_tb__DOT__run_test__23__tb__DOT__unnamedblk1_1__DOT____Vrepeat0;
-    __Vtask_tb__DOT__run_test__23__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 0;
-    IData/*31:0*/ __Vtask_tb__DOT__run_test__23__cycle;
-    __Vtask_tb__DOT__run_test__23__cycle = 0;
-    CData/*0:0*/ __Vtask_tb__DOT__run_test__23__done;
-    __Vtask_tb__DOT__run_test__23__done = 0;
-    std::string __Vtask_tb__DOT__run_test__24__hex_file;
-    std::string __Vtask_tb__DOT__run_test__24__test_name;
-    IData/*31:0*/ __Vtask_tb__DOT__run_test__24__max_cycles;
-    __Vtask_tb__DOT__run_test__24__max_cycles = 0;
-    IData/*31:0*/ __Vtask_tb__DOT__run_test__24__tb__DOT__unnamedblk1_1__DOT____Vrepeat0;
-    __Vtask_tb__DOT__run_test__24__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 0;
-    IData/*31:0*/ __Vtask_tb__DOT__run_test__24__cycle;
-    __Vtask_tb__DOT__run_test__24__cycle = 0;
-    CData/*0:0*/ __Vtask_tb__DOT__run_test__24__done;
-    __Vtask_tb__DOT__run_test__24__done = 0;
     // Body
     vlSymsp->_vm_contextp__->dumpfile(std::string{"dump.vcd"});
     vlSymsp->_traceDumpOpen();
@@ -1544,8 +1524,8 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
     VL_WRITEF_NX("The current time is %0^\n",0,64,VL_TIME_UNITED_D(1),
                  -12);
     __Vtask_tb__DOT__run_test__16__max_cycles = 0x96U;
-    __Vtask_tb__DOT__run_test__16__test_name = std::string{"CSR read/write/set/clear"};
-    __Vtask_tb__DOT__run_test__16__hex_file = std::string{"tests/csr_ops.hex"};
+    __Vtask_tb__DOT__run_test__16__test_name = std::string{"probe_dup     spurious stall + double issue"};
+    __Vtask_tb__DOT__run_test__16__hex_file = std::string{"tests/probe_dup.hex"};
     __Vtask_tb__DOT__run_test__16__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 0;
     __Vtask_tb__DOT__run_test__16__cycle = 0;
     __Vtask_tb__DOT__run_test__16__done = 0;
@@ -1623,9 +1603,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
     }
     VL_WRITEF_NX("The current time is %0^\n",0,64,VL_TIME_UNITED_D(1),
                  -12);
-    __Vtask_tb__DOT__run_test__17__max_cycles = 0x12cU;
-    __Vtask_tb__DOT__run_test__17__test_name = std::string{"ECALL / EBREAK / MRET"};
-    __Vtask_tb__DOT__run_test__17__hex_file = std::string{"tests/trap.hex"};
+    __Vtask_tb__DOT__run_test__17__max_cycles = 0x96U;
+    __Vtask_tb__DOT__run_test__17__test_name = std::string{"probe_b       load-use double issue"};
+    __Vtask_tb__DOT__run_test__17__hex_file = std::string{"tests/probe_b.hex"};
     __Vtask_tb__DOT__run_test__17__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 0;
     __Vtask_tb__DOT__run_test__17__cycle = 0;
     __Vtask_tb__DOT__run_test__17__done = 0;
@@ -1704,8 +1684,8 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
     VL_WRITEF_NX("The current time is %0^\n",0,64,VL_TIME_UNITED_D(1),
                  -12);
     __Vtask_tb__DOT__run_test__18__max_cycles = 0x96U;
-    __Vtask_tb__DOT__run_test__18__test_name = std::string{"probe_dup     spurious stall + double issue"};
-    __Vtask_tb__DOT__run_test__18__hex_file = std::string{"tests/probe_dup.hex"};
+    __Vtask_tb__DOT__run_test__18__test_name = std::string{"probe_brstall branch overrides stall"};
+    __Vtask_tb__DOT__run_test__18__hex_file = std::string{"tests/probe_brstall.hex"};
     __Vtask_tb__DOT__run_test__18__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 0;
     __Vtask_tb__DOT__run_test__18__cycle = 0;
     __Vtask_tb__DOT__run_test__18__done = 0;
@@ -1784,8 +1764,8 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
     VL_WRITEF_NX("The current time is %0^\n",0,64,VL_TIME_UNITED_D(1),
                  -12);
     __Vtask_tb__DOT__run_test__19__max_cycles = 0x96U;
-    __Vtask_tb__DOT__run_test__19__test_name = std::string{"probe_b       load-use double issue"};
-    __Vtask_tb__DOT__run_test__19__hex_file = std::string{"tests/probe_b.hex"};
+    __Vtask_tb__DOT__run_test__19__test_name = std::string{"probe_bge     BGE polarity"};
+    __Vtask_tb__DOT__run_test__19__hex_file = std::string{"tests/probe_bge.hex"};
     __Vtask_tb__DOT__run_test__19__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 0;
     __Vtask_tb__DOT__run_test__19__cycle = 0;
     __Vtask_tb__DOT__run_test__19__done = 0;
@@ -1864,8 +1844,8 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
     VL_WRITEF_NX("The current time is %0^\n",0,64,VL_TIME_UNITED_D(1),
                  -12);
     __Vtask_tb__DOT__run_test__20__max_cycles = 0x96U;
-    __Vtask_tb__DOT__run_test__20__test_name = std::string{"probe_brstall branch overrides stall"};
-    __Vtask_tb__DOT__run_test__20__hex_file = std::string{"tests/probe_brstall.hex"};
+    __Vtask_tb__DOT__run_test__20__test_name = std::string{"probe_bgeu    BGEU unsigned compare"};
+    __Vtask_tb__DOT__run_test__20__hex_file = std::string{"tests/probe_bgeu.hex"};
     __Vtask_tb__DOT__run_test__20__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 0;
     __Vtask_tb__DOT__run_test__20__cycle = 0;
     __Vtask_tb__DOT__run_test__20__done = 0;
@@ -1944,8 +1924,8 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
     VL_WRITEF_NX("The current time is %0^\n",0,64,VL_TIME_UNITED_D(1),
                  -12);
     __Vtask_tb__DOT__run_test__21__max_cycles = 0x96U;
-    __Vtask_tb__DOT__run_test__21__test_name = std::string{"probe_bge     BGE polarity"};
-    __Vtask_tb__DOT__run_test__21__hex_file = std::string{"tests/probe_bge.hex"};
+    __Vtask_tb__DOT__run_test__21__test_name = std::string{"probe_auipc   AUIPC decode"};
+    __Vtask_tb__DOT__run_test__21__hex_file = std::string{"tests/probe_auipc.hex"};
     __Vtask_tb__DOT__run_test__21__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 0;
     __Vtask_tb__DOT__run_test__21__cycle = 0;
     __Vtask_tb__DOT__run_test__21__done = 0;
@@ -2024,8 +2004,8 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
     VL_WRITEF_NX("The current time is %0^\n",0,64,VL_TIME_UNITED_D(1),
                  -12);
     __Vtask_tb__DOT__run_test__22__max_cycles = 0x96U;
-    __Vtask_tb__DOT__run_test__22__test_name = std::string{"probe_bgeu    BGEU unsigned compare"};
-    __Vtask_tb__DOT__run_test__22__hex_file = std::string{"tests/probe_bgeu.hex"};
+    __Vtask_tb__DOT__run_test__22__test_name = std::string{"probe_sb      SB byte write strobes"};
+    __Vtask_tb__DOT__run_test__22__hex_file = std::string{"tests/probe_sb.hex"};
     __Vtask_tb__DOT__run_test__22__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 0;
     __Vtask_tb__DOT__run_test__22__cycle = 0;
     __Vtask_tb__DOT__run_test__22__done = 0;
@@ -2101,170 +2081,10 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
         vlSelfRef.tb__DOT__fail_count = ((IData)(1U) 
                                          + vlSelfRef.tb__DOT__fail_count);
     }
-    VL_WRITEF_NX("The current time is %0^\n",0,64,VL_TIME_UNITED_D(1),
-                 -12);
-    __Vtask_tb__DOT__run_test__23__max_cycles = 0x96U;
-    __Vtask_tb__DOT__run_test__23__test_name = std::string{"probe_auipc   AUIPC decode"};
-    __Vtask_tb__DOT__run_test__23__hex_file = std::string{"tests/probe_auipc.hex"};
-    __Vtask_tb__DOT__run_test__23__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 0;
-    __Vtask_tb__DOT__run_test__23__cycle = 0;
-    __Vtask_tb__DOT__run_test__23__done = 0;
-    __Vtask_tb__DOT__run_test__23__done = 0U;
-    co_await vlSelfRef.__VtrigSched_h59d7f9ea__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(posedge tb.clk)", 
-                                                         "tb.sv", 
-                                                         36);
-    VL_READMEM_N(true, 32, 1024, 0, VL_CVT_PACK_STR_NN(__Vtask_tb__DOT__run_test__23__hex_file)
-                 ,  &(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_IF_stage__DOT__u_imem__DOT__RAM)
-                 , 0, ~0ULL);
-    vlSelfRef.tb__DOT__reset = 1U;
-    co_await vlSelfRef.__VtrigSched_h59d7f9ea__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(posedge tb.clk)", 
-                                                         "tb.sv", 
-                                                         42);
-    __Vtask_tb__DOT__run_test__23__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 3U;
-    co_await vlSelfRef.__VtrigSched_h59d7f9ea__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(posedge tb.clk)", 
-                                                         "tb.sv", 
-                                                         42);
-    __Vtask_tb__DOT__run_test__23__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 2U;
-    co_await vlSelfRef.__VtrigSched_h59d7f9ea__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(posedge tb.clk)", 
-                                                         "tb.sv", 
-                                                         42);
-    __Vtask_tb__DOT__run_test__23__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 1U;
-    co_await vlSelfRef.__VtrigSched_h59d7f9ea__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(posedge tb.clk)", 
-                                                         "tb.sv", 
-                                                         42);
-    __Vtask_tb__DOT__run_test__23__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 0U;
-    vlSelfRef.tb__DOT__reset = 0U;
-    __Vtask_tb__DOT__run_test__23__cycle = 0U;
-    {
-        while (VL_LTS_III(32, __Vtask_tb__DOT__run_test__23__cycle, __Vtask_tb__DOT__run_test__23__max_cycles)) {
-            co_await vlSelfRef.__VtrigSched_h59d7f9ab__0.trigger(0U, 
-                                                                 nullptr, 
-                                                                 "@(negedge tb.clk)", 
-                                                                 "tb.sv", 
-                                                                 47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
-                    VL_WRITEF_NX("PASS     %@\n",0,
-                                 -1,&(__Vtask_tb__DOT__run_test__23__test_name));
-                    vlSelfRef.tb__DOT__pass_count = 
-                        ((IData)(1U) + vlSelfRef.tb__DOT__pass_count);
-                } else {
-                    VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
-                                 -1,&(__Vtask_tb__DOT__run_test__23__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
-                    vlSelfRef.tb__DOT__fail_count = 
-                        ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
-                }
-                __Vtask_tb__DOT__run_test__23__done = 1U;
-                goto __Vlabel24;
-            }
-            __Vtask_tb__DOT__run_test__23__cycle = 
-                ((IData)(1U) + __Vtask_tb__DOT__run_test__23__cycle);
-        }
-        __Vlabel24: ;
-    }
-    if (VL_UNLIKELY(((1U & (~ (IData)(__Vtask_tb__DOT__run_test__23__done)))))) {
-        VL_WRITEF_NX("TIMEOUT  %@  (no write to addr 100 in %0d cycles)\n",0,
-                     -1,&(__Vtask_tb__DOT__run_test__23__test_name),
-                     32,__Vtask_tb__DOT__run_test__23__max_cycles);
-        vlSelfRef.tb__DOT__fail_count = ((IData)(1U) 
-                                         + vlSelfRef.tb__DOT__fail_count);
-    }
-    VL_WRITEF_NX("The current time is %0^\n",0,64,VL_TIME_UNITED_D(1),
-                 -12);
-    __Vtask_tb__DOT__run_test__24__max_cycles = 0x96U;
-    __Vtask_tb__DOT__run_test__24__test_name = std::string{"probe_sb      SB byte write strobes"};
-    __Vtask_tb__DOT__run_test__24__hex_file = std::string{"tests/probe_sb.hex"};
-    __Vtask_tb__DOT__run_test__24__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 0;
-    __Vtask_tb__DOT__run_test__24__cycle = 0;
-    __Vtask_tb__DOT__run_test__24__done = 0;
-    __Vtask_tb__DOT__run_test__24__done = 0U;
-    co_await vlSelfRef.__VtrigSched_h59d7f9ea__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(posedge tb.clk)", 
-                                                         "tb.sv", 
-                                                         36);
-    VL_READMEM_N(true, 32, 1024, 0, VL_CVT_PACK_STR_NN(__Vtask_tb__DOT__run_test__24__hex_file)
-                 ,  &(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_IF_stage__DOT__u_imem__DOT__RAM)
-                 , 0, ~0ULL);
-    vlSelfRef.tb__DOT__reset = 1U;
-    co_await vlSelfRef.__VtrigSched_h59d7f9ea__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(posedge tb.clk)", 
-                                                         "tb.sv", 
-                                                         42);
-    __Vtask_tb__DOT__run_test__24__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 3U;
-    co_await vlSelfRef.__VtrigSched_h59d7f9ea__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(posedge tb.clk)", 
-                                                         "tb.sv", 
-                                                         42);
-    __Vtask_tb__DOT__run_test__24__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 2U;
-    co_await vlSelfRef.__VtrigSched_h59d7f9ea__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(posedge tb.clk)", 
-                                                         "tb.sv", 
-                                                         42);
-    __Vtask_tb__DOT__run_test__24__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 1U;
-    co_await vlSelfRef.__VtrigSched_h59d7f9ea__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(posedge tb.clk)", 
-                                                         "tb.sv", 
-                                                         42);
-    __Vtask_tb__DOT__run_test__24__tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 0U;
-    vlSelfRef.tb__DOT__reset = 0U;
-    __Vtask_tb__DOT__run_test__24__cycle = 0U;
-    {
-        while (VL_LTS_III(32, __Vtask_tb__DOT__run_test__24__cycle, __Vtask_tb__DOT__run_test__24__max_cycles)) {
-            co_await vlSelfRef.__VtrigSched_h59d7f9ab__0.trigger(0U, 
-                                                                 nullptr, 
-                                                                 "@(negedge tb.clk)", 
-                                                                 "tb.sv", 
-                                                                 47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
-                    VL_WRITEF_NX("PASS     %@\n",0,
-                                 -1,&(__Vtask_tb__DOT__run_test__24__test_name));
-                    vlSelfRef.tb__DOT__pass_count = 
-                        ((IData)(1U) + vlSelfRef.tb__DOT__pass_count);
-                } else {
-                    VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
-                                 -1,&(__Vtask_tb__DOT__run_test__24__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
-                    vlSelfRef.tb__DOT__fail_count = 
-                        ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
-                }
-                __Vtask_tb__DOT__run_test__24__done = 1U;
-                goto __Vlabel25;
-            }
-            __Vtask_tb__DOT__run_test__24__cycle = 
-                ((IData)(1U) + __Vtask_tb__DOT__run_test__24__cycle);
-        }
-        __Vlabel25: ;
-    }
-    if (VL_UNLIKELY(((1U & (~ (IData)(__Vtask_tb__DOT__run_test__24__done)))))) {
-        VL_WRITEF_NX("TIMEOUT  %@  (no write to addr 100 in %0d cycles)\n",0,
-                     -1,&(__Vtask_tb__DOT__run_test__24__test_name),
-                     32,__Vtask_tb__DOT__run_test__24__max_cycles);
-        vlSelfRef.tb__DOT__fail_count = ((IData)(1U) 
-                                         + vlSelfRef.tb__DOT__fail_count);
-    }
     VL_WRITEF_NX("The current time is %0^\n\n=== %0d passed, %0d failed ===\n",0,
                  64,VL_TIME_UNITED_D(1),-12,32,vlSelfRef.tb__DOT__pass_count,
                  32,vlSelfRef.tb__DOT__fail_count);
-    VL_FINISH_MT("tb.sv", 122, "");
+    VL_FINISH_MT("tb.sv", 118, "");
 }
 
 VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__1(Vtb___024root* vlSelf) {

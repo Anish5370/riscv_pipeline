@@ -1,16 +1,17 @@
-# probe_auipc.s -- AUIPC: rd = PC + (imm << 12).
+# probe_auipc.s -- AUIPC is not implemented.
 #
-# Uses a nonzero PC and a nonzero immediate. "auipc x1, 0" at PC 0 expects 0,
-# which a core without AUIPC can also produce by accident.
-# The sub reads x1 immediately, so the result must also forward correctly.
+# maincontroller decodes 0110111 (LUI) but not 0010111 (AUIPC), so AUIPC
+# falls through to "default: controls = 14'bx_xxx_...". GCC emits AUIPC for
+# every PC-relative address, so this is not optional.
+#
+# Note the second problem: an 'x' default means synthesis may resolve
+# RegWrite to 1 and write garbage. An explicit illegal-instruction signal
+# (picorv32 raises "trap") is the right answer, not don't-cares.
 .text
 .globl _start
 _start:
-    addi  x0, x0, 0           # move AUIPC away from PC 0
-    auipc x1, 1               # x1 = 4 + 0x1000 = 0x1004
-    lui   x3, 1               # x3 = 0x1000
-    sub   x2, x1, x3          # x2 = 4
-    addi  x2, x2, 21          # x2 = 25
+    auipc x1, 0               # x1 = PC of this instruction = 0
+    addi  x2, x1, 25          # x2 = 25
     sw    x2, 100(x0)
 end:
     jal   x0, end

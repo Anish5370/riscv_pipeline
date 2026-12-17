@@ -19,11 +19,6 @@ wire BranchD;
 wire [3:0] ALUControlD;
 wire ALUSrcD;
 wire JALRD;
-wire AUIPCD;
-wire CSRAccessD;
-wire ECALLD;
-wire EBREAKD;
-wire MRETD;
 wire [1:0] ForwardSrcA;
 wire [1:0] ForwardSrcB;
 wire [31:0] ALUResultM;
@@ -75,7 +70,7 @@ ID_stage u_ID_stage(
     .PCF(PCF),
 
     //Input from Hazard Unit
-    .FlushE(FlushE | StallD), //StallD inserts the load-use bubble into ID/EX
+    .FlushE(FlushE),
     
     //Inputs from Write back stage
     .RegWriteWB(RegWriteWB), //Write enable for the regfile
@@ -101,12 +96,7 @@ ID_stage u_ID_stage(
     .PCD(PCD),        //Sending PC to execute stage for incrementing it with immediate value
     .LoadControlD(LoadControlD),
     .BranchNotD(BranchNotD),
-    .JALRD(JALRD),
-    .AUIPCD(AUIPCD),
-    .CSRAccessD(CSRAccessD),
-    .ECALLD(ECALLD),
-    .EBREAKD(EBREAKD),
-    .MRETD(MRETD)
+    .JALRD(JALRD)
     );
 
 wire [1:0] ResultSrcD;
@@ -131,12 +121,6 @@ EX_stage u_EX_stage
     .LoadControlD(LoadControlD),
     .BranchNotD(BranchNotD),
     .JALRD(JALRD),
-    .AUIPCD(AUIPCD),
-    .CSRAccessD(CSRAccessD),
-    .ECALLD(ECALLD),
-    .EBREAKD(EBREAKD),
-    .MRETD(MRETD),
-    .S1addD(S1addD),
 
     //Forwarding Select inputs from the Hazard Unit
     .ForwardSrcA(ForwardSrcA),
@@ -255,7 +239,7 @@ HazardUnit u_HazardUnit(
     .D1addWB(D1addWB),
     .RegWriteM(RegWriteE),
     .RegWriteWB(RegWriteWB),
-    .ResultSrcE1(ResultSrcD[0]),
+    .ResultSrcE1(ResultSrcE[0]),
     .PCSrcE(PCSrcE),
     .ForwardSrcA(ForwardSrcA),  //For selecting input source for ALU
     .ForwardSrcB(ForwardSrcB),  //For selecting input source for ALU

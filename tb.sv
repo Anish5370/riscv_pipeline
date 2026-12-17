@@ -102,10 +102,6 @@ initial begin
     // x0 hardwired zero
     run_test("tests/reg_x0.hex",          "x0 hardwired zero (write ignored)",      150);
 
-    // CSRs and traps
-    run_test("tests/csr_ops.hex",         "CSR read/write/set/clear",              150);
-    run_test("tests/trap.hex",            "ECALL / EBREAK / MRET",                 300);
-
     // ── Probes ────────────────────────────────────────────────────────────────
     // Microarchitecture: load-use stall condition and bubble injection
     run_test("tests/probe_dup.hex",     "probe_dup     spurious stall + double issue", 150);

@@ -32,12 +32,7 @@ module ID_stage(
     output reg [31:0] PCD,        //Sending PC to execute stage for incrementing it with immediate value
     output reg [2:0] LoadControlD,
     output reg BranchNotD,
-    output reg JALRD,
-    output reg AUIPCD,
-    output reg CSRAccessD,
-    output reg ECALLD,
-    output reg EBREAKD,
-    output reg MRETD
+    output reg JALRD
     );
 
 
@@ -60,11 +55,6 @@ wire Branch;
 wire [2:0] LoadControl;
 wire BranchNot;
 wire JALR;
-wire AUIPC;
-wire CSRAccess;
-wire ECALL;
-wire EBREAK;
-wire MRET;
 
 //Regfile
 regfile u_regfile(
@@ -87,7 +77,6 @@ control u_control(
     .op(InstrF[6:0]),
     .funct3(InstrF[14:12]),
     .funct7b5(InstrF[30]),
-    .funct12(InstrF[31:20]),
     .ImmSrc(ImmSrc),
     .ResultSrc(ResultSrc),
     .MemWrite(MemWrite),
@@ -99,12 +88,7 @@ control u_control(
     .Jump(Jump),
     .LoadControl(LoadControl),
     .BranchNot(BranchNot),
-    .JALR(JALR),
-    .AUIPC(AUIPC),
-    .CSRAccess(CSRAccess),
-    .ECALL(ECALL),
-    .EBREAK(EBREAK),
-    .MRET(MRET)
+    .JALR(JALR)
     );
 
 //Update the pipeline registers
@@ -127,11 +111,6 @@ always@(posedge clk or posedge rst) begin
         LoadControlD <= 3'd0;
         BranchNotD <= 1'b0;
         JALRD <= 1'b0;
-        AUIPCD <= 1'b0;
-        CSRAccessD <= 1'b0;
-        ECALLD <= 1'b0;
-        EBREAKD <= 1'b0;
-        MRETD <= 1'b0;
     end
     else begin
         if(FlushE) begin
@@ -154,11 +133,6 @@ always@(posedge clk or posedge rst) begin
             LoadControlD <= 3'd0;
             BranchNotD <= 1'b0;
             JALRD <= 1'b0;
-            AUIPCD <= 1'b0;
-            CSRAccessD <= 1'b0;
-            ECALLD <= 1'b0;
-            EBREAKD <= 1'b0;
-            MRETD <= 1'b0;
         end
         else begin
             //This has been added to guard against the RAW hazard, when the instructions are in Write Back stage (instr1) and Decode stage
@@ -192,11 +166,6 @@ always@(posedge clk or posedge rst) begin
             LoadControlD <= LoadControl;
             BranchNotD <= BranchNot;
             JALRD <= JALR;
-            AUIPCD <= AUIPC;
-            CSRAccessD <= CSRAccess;
-            ECALLD <= ECALL;
-            EBREAKD <= EBREAK;
-            MRETD <= MRET;
 
         end
     end

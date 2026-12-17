@@ -29,7 +29,7 @@ case(ALUOp)
                 BranchNot = 1;
             end
             3'b101: begin 
-                ALUControl = 4'b0101; //bge: same SLT as blt, taken when the result is 0
+                ALUControl = 4'b1011; //bge
                 BranchNot = 0;
             end
             3'b110: begin 
@@ -37,7 +37,7 @@ case(ALUOp)
                 BranchNot = 1;
             end
             3'b111: begin 
-                ALUControl = 4'b1010; //bgeu: same SLTU as bltu, taken when the result is 0
+                ALUControl = 4'b1011; //bge
                 BranchNot = 0;
             end 
         endcase

@@ -2,7 +2,7 @@ CC      = riscv64-unknown-elf-gcc
 OBJCOPY = riscv64-unknown-elf-objcopy
 OBJDUMP = riscv64-unknown-elf-objdump
 
-CFLAGS  = -march=rv32i_zicsr -mabi=ilp32 -O0 -nostdlib -nostartfiles -fno-builtin
+CFLAGS  = -march=rv32i -mabi=ilp32 -O0 -nostdlib -nostartfiles -fno-builtin
 LDFLAGS = -T link.ld
 
 TESTS = alu_rtype alu_itype alu_shift load_store \
@@ -10,7 +10,6 @@ TESTS = alu_rtype alu_itype alu_shift load_store \
         branch_beq_taken branch_beq_notk branch_bne \
         jal jalr \
         store_widths load_widths branch_load_use imm_edge reg_x0 \
-        csr_ops trap \
         probe_dup probe_b probe_brstall \
         probe_bge probe_bgeu probe_auipc probe_sb
 

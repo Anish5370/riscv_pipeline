@@ -14,12 +14,6 @@ module EX_stage(
     input JumpD,
     input [2:0] LoadControlD,
     input JALRD,
-    input AUIPCD,
-    input CSRAccessD,
-    input ECALLD,
-    input EBREAKD,
-    input MRETD,
-    input [4:0] S1addD,         //rs1 field, the immediate of CSRRWI/CSRRSI/CSRRCI
 
     //Forwarding Select inputs from the Hazard Unit
     input [1:0] ForwardSrcA,
@@ -87,31 +81,9 @@ ALU u_ALU(.SrcA(FinalSrcA), .SrcB(FinalFinalSrcB), .ALUControl(ALUControlD), .AL
 //Increment PC with Immediate
 adder PC_add_imm(.a(Imm_valueD),.b(PCD),.y(PC_imm_new));
 
-//CSRs and traps. Imm_valueD[11:0] is instr[31:20], the CSR address
-wire [31:0] CSRReadData;
-wire SysRedirect;
-wire [31:0] SysRedirectPC;
+assign PCTargetE = JALRD ? ALUResultnext : PC_imm_new;
 
-csr_file u_csr_file(
-    .clk(clk),
-    .rst(rst),
-    .CSRAccess(CSRAccessD),
-    .funct3(LoadControlD),
-    .CSRAddr(Imm_valueD[11:0]),
-    .rs1Addr(S1addD),
-    .rs1Value(FinalSrcA),
-    .CSRReadData(CSRReadData),
-    .ECALL(ECALLD),
-    .EBREAK(EBREAKD),
-    .MRET(MRETD),
-    .PC(PCD),
-    .Redirect(SysRedirect),
-    .RedirectPC(SysRedirectPC)
-);
-
-assign PCTargetE = SysRedirect ? SysRedirectPC : JALRD ? ALUResultnext : PC_imm_new;
-
-assign PCSrcE = SysRedirect | JumpD | ((Zero ^ BranchNotD) & BranchD);
+assign PCSrcE = JumpD | ((Zero ^ BranchNotD) & BranchD);
 
 //Latching the values in pipeline registers
 always@(posedge clk or posedge rst) begin
@@ -142,9 +114,7 @@ always@(posedge clk or posedge rst) begin
         MemWriteE <= MemWriteD;
         MemReadE <= MemReadD;
         ResultSrcE <= ResultSrcD;
-        ALUResultE <= CSRAccessD ? CSRReadData :   //CSR: rd = old CSR value
-                      AUIPCD ? PC_imm_new :        //AUIPC: rd = PC + immediate
-                      ALUResultnext;
+        ALUResultE <= ALUResultnext;
         WriteDataE <= FinalSrcB;
         PCPlus4E <= PCPlus4D;
         D1addE <= D1addD;

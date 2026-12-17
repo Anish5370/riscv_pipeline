@@ -22,7 +22,7 @@ module MEM_stage(
     output logic [31:0] ALUResultForward,
 
     //Pipeline Registers
-    output logic [31:0] ReadResultM,
+    output reg [31:0] ReadResultM,
     output reg [31:0] ALUResultM,
     output reg [4:0] D1addM,
     output reg [1:0] ResultSrcM,
@@ -33,30 +33,17 @@ module MEM_stage(
 
 //Nets
 logic [31:0] ReadResult;
-logic [3:0]  ByteEnable;
-logic [31:0] StoreData;
-
-//Store alignment: LoadControlE carries funct3, which gives the store width
-always_comb begin : STORE_ALIGN
-    case(LoadControlE[1:0])
-        2'b00:   ByteEnable = 4'b0001 << ALUResultE[1:0];           //SB
-        2'b01:   ByteEnable = ALUResultE[1] ? 4'b1100 : 4'b0011;    //SH
-        default: ByteEnable = 4'b1111;                              //SW
-    endcase
-    case(LoadControlE[1:0])
-        2'b00:   StoreData = {4{WriteDataE[7:0]}};   //Copied to every lane, ByteEnable picks one
-        2'b01:   StoreData = {2{WriteDataE[15:0]}};
-        default: StoreData = WriteDataE;
-    endcase
-end
+logic [7:0] ReadResult_1byte;
+logic [15:0] ReadResult_2byte;
+logic [31:0] ReadResult_2;
 
 //Data Memory
 dmem u_dmem(
     .clk(clk),
-    .we(ByteEnable & {4{MemWriteE}}),
+    .we(MemWriteE),
     .rd(ReadResult),
     .a(ALUResultE),
-    .wd(StoreData)
+    .wd(WriteDataE)
     );
 
 
@@ -72,6 +59,7 @@ always@(posedge clk or posedge rst) begin
         LoadControlM <= 3'd0;
     end
     else begin
+        
         ALUResultM <= ALUResultE;
         D1addM <= D1addE;
         ResultSrcM <= ResultSrcE;
@@ -82,9 +70,57 @@ always@(posedge clk or posedge rst) begin
     end
 end
 
-//dmem has a registered read, so ReadResult is already aligned with the WB stage
-assign ReadResultM = ReadResult;
-//Load data is not available in MEM: the load-use stall lets it be forwarded from WB
-assign ALUResultForward = ALUResultE;
+always_comb begin : MEM_FORWARD
+    case(LoadControlE)
+        3'b000: begin //LB
+            case(ALUResultE[1:0])
+                2'b00:ReadResult_1byte = ReadResult[7:0];
+                2'b01:ReadResult_1byte = ReadResult[15:8];
+                2'b10:ReadResult_1byte = ReadResult[23:16];
+                2'b11:ReadResult_1byte = ReadResult[31:24];
+            endcase
+            if(ReadResult_1byte[7] == 1) begin
+                ReadResult_2 = {24'hFFFFFF,ReadResult_1byte}; 
+            end
+            else begin
+                ReadResult_2 = {24'h000,ReadResult_1byte};
+            end
+        end
+        3'b001: begin //LH
+                case(ALUResultE[1])
+                    1'b0:ReadResult_2byte = ReadResult[15:0];
+                    1'b1:ReadResult_2byte = ReadResult[31:16];
+                endcase
+                if(ReadResult_2byte[15] == 1) begin
+                    ReadResult_2 = {16'hFFFF,ReadResult_2byte}; 
+                end
+                else begin
+                    ReadResult_2 = {16'h00,ReadResult_2byte};
+                end
+        end
+        3'b010: begin //LW
+            ReadResult_2 = ReadResult;
+        end
+        3'b100: begin //LBU
+            case(ALUResultE[1:0])
+                2'b00:ReadResult_1byte = ReadResult[7:0];
+                2'b01:ReadResult_1byte = ReadResult[15:8];
+                2'b10:ReadResult_1byte = ReadResult[23:16];
+                2'b11:ReadResult_1byte = ReadResult[31:24];
+            endcase
+                ReadResult_2 = {24'h000,ReadResult_1byte};
+        end        
+        3'b101: begin //LHU
+                case(ALUResultE[1])
+                    1'b0:ReadResult_2byte = ReadResult[15:0];
+                    1'b1:ReadResult_2byte = ReadResult[31:16];
+                endcase
+                ReadResult_2 = {16'h00,ReadResult_2byte};
+        end        
+    endcase
+    ALUResultForward = ALUResultE;
+end
+
+assign ReadResultM = ReadResult_2;
 
 endmodule: MEM_stage

@@ -53,8 +53,7 @@ end
 //Data Hazard
 //Stall for load instruction FIXME: Add Out of order execution after accessing memory becomes multicycle
 
-//Load in EX, and the instruction in ID reads its destination
-if(ResultSrcE1 && (D1addE != 0) && ((S1addD == D1addE)||(S2addD == D1addE))) begin
+if(ResultSrcE1 && ((S1addD == D1addWB)||(S2addD == D1addWB))) begin
     StallF = 1; //Stall the Fetch 
     StallD = 1; //Stall the Decode
 end

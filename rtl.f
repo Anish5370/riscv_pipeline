@@ -12,7 +12,6 @@ adder.sv
 control.sv
 ALU.sv
 extend.sv
-csr_file.sv
 HazardUnit.sv
 IF_stage.sv
 ID_stage.sv
