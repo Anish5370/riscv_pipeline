@@ -3,122 +3,122 @@ module EX_stage(
     input clk,rst,
     
     //Control Signals
-    input RegWriteD,
-    input MemWriteD,
+    input RegWriteE,
+    input MemWriteE,
     input MemReadD,
-    input BranchD,
-    input [3:0] ALUControlD,
-    input BranchNotD,
-    input ALUSrcD,
-    input [1:0] ResultSrcD,
-    input JumpD,
-    input [2:0] LoadControlD,
-    input JALRD,
+    input BranchE,
+    input [3:0] ALUControlE,
+    input BranchNotE,
+    input ALUSrcE,
+    input [1:0] ResultSrcE,
+    input JumpE,
+    input [2:0] LoadControlE,
+    input JALRE,
 
     //Forwarding Select inputs from the Hazard Unit
     input [1:0] ForwardSrcA,
     input [1:0] ForwardSrcB,
 
     //Forwarded Inputs
-    input [31:0] ALUResultM,    //Result from M stage
-    input [31:0] RegFileResultWB, //Result from WB stage
+    input [31:0] ForwardDataM,    //Result from M stage
+    input [31:0] ResultW, //Result from WB stage
 
     //PC Register
-    input [31:0] PCPlus4D,
-    input [31:0] PCD,
+    input [31:0] PCPlus4E,
+    input [31:0] PCE,
 
     //Immediate Value from Extend Unit (placed inside Decode stage)
-    input [31:0] Imm_valueD,
+    input [31:0] Imm_valueE,
 
     //Destination address from decode stage
-    input [4:0] D1addD,
+    input [4:0] D1addE,
     //PC Target address
     output [31:0] PCTargetE,
     //Sending mux select for PCTarget address
     output PCSrcE,
 
     input [31:0] SrcA,
-    input [31:0] SrcB,
+    input [31:0] Rs2RegE,
 
     //Control Hazard: Clear Pipeline registers
     input FlushE,
 
     //Pipeline Registers
-    output reg RegWriteE,
-    output reg MemWriteE,
-    output reg MemReadE,
-    output reg [1:0] ResultSrcE,
-    output reg [31:0] ALUResultE,
-    output reg [31:0] WriteDataE,
-    output reg [31:0] PCPlus4E,
-    output reg [4:0] D1addE,
-    output reg [2:0] LoadControlE
+    output reg RegWriteM,
+    output reg MemWriteM,
+    output reg MemReadM,
+    output reg [1:0] ResultSrcM,
+    output reg [31:0] ALUResultM,
+    output reg [31:0] WriteDataM,
+    output reg [31:0] PCPlus4M,
+    output reg [4:0] D1addM,
+    output reg [2:0] LoadControlM
 );
 
 
-wire [31:0] FinalSrcA;
-wire [31:0] FinalSrcB;
-wire [31:0] FinalFinalSrcB;
+wire [31:0] Rs1FwdE;
+wire [31:0] Rs2FwdE;
+wire [31:0] AluBE;
 wire [31:0] ALUResultnext;
-wire Zero;
-wire [31:0] PC_imm_new;
+wire ZeroE;
+wire [31:0] PCPlusImmE;
 //wire [31:0] PC_jalr_new;
 
-//Mux for selecting which value of SrcA and SrcB should be chosen
-mux3 mux_src_a(.d0(SrcA),.d1(ALUResultM),.d2(RegFileResultWB),.s(ForwardSrcA),.y(FinalSrcA));
-mux3 mux_src_b(.d0(SrcB),.d1(ALUResultM),.d2(RegFileResultWB),.s(ForwardSrcB),.y(FinalSrcB));
+//Mux for selecting which value of SrcA and Rs2RegE should be chosen
+mux3 mux_src_a(.d0(SrcA),.d1(ForwardDataM),.d2(ResultW),.s(ForwardSrcA),.y(Rs1FwdE));
+mux3 mux_src_b(.d0(Rs2RegE),.d1(ForwardDataM),.d2(ResultW),.s(ForwardSrcB),.y(Rs2FwdE));
 
-//Mux based on Source of SrcB (RegFile - Immediate value)
-mux2 mux_final_src_b(.d0(FinalSrcB),.d1(Imm_valueD),.s(ALUSrcD),.y(FinalFinalSrcB));
+//Mux based on Source of Rs2RegE (RegFile - Immediate value)
+mux2 mux_final_src_b(.d0(Rs2FwdE),.d1(Imm_valueE),.s(ALUSrcE),.y(AluBE));
 
 //Next values for pipeline registers
 wire [31:0] ALUResult;
 
 //Arthimetic Logic Unit 
-ALU u_ALU(.SrcA(FinalSrcA), .SrcB(FinalFinalSrcB), .ALUControl(ALUControlD), .ALUResult(ALUResultnext), .Zero(Zero));
+ALU u_ALU(.SrcA(Rs1FwdE), .SrcB(AluBE), .ALUControl(ALUControlE), .ALUResult(ALUResultnext), .ZeroE(ZeroE));
 
 
 //Increment PC with Immediate
-adder PC_add_imm(.a(Imm_valueD),.b(PCD),.y(PC_imm_new));
+adder PC_add_imm(.a(Imm_valueE),.b(PCE),.y(PCPlusImmE));
 
-assign PCTargetE = JALRD ? ALUResultnext : PC_imm_new;
+assign PCTargetE = JALRE ? ALUResultnext : PCPlusImmE;
 
-assign PCSrcE = JumpD | ((Zero ^ BranchNotD) & BranchD);
+assign PCSrcE = JumpE | ((ZeroE ^ BranchNotE) & BranchE);
 
 //Latching the values in pipeline registers
 always@(posedge clk or posedge rst) begin
     if(rst) begin
-        RegWriteE <= 1'd0;
-        MemWriteE <= 1'd0;
-        MemReadE <= 1'd0;
-        ResultSrcE <= 2'd0;
-        ALUResultE <= 32'd0;
-        WriteDataE <= 32'd0;
-        PCPlus4E <= 32'd0;
-        D1addE <= 5'd0;
-        LoadControlE <= 3'd0;
+        RegWriteM <= 1'd0;
+        MemWriteM <= 1'd0;
+        MemReadM <= 1'd0;
+        ResultSrcM <= 2'd0;
+        ALUResultM <= 32'd0;
+        WriteDataM <= 32'd0;
+        PCPlus4M <= 32'd0;
+        D1addM <= 5'd0;
+        LoadControlM <= 3'd0;
     end
     else if(FlushE) begin
-        RegWriteE <= JALRD ? 1'b1 : JumpD ? 1'b1 : 1'b0;
-        MemWriteE <= 1'd0;
-        MemReadE <= 1'd0;
-        ResultSrcE <= 2'd0;
-        ALUResultE <= JALRD? (PCD+4) : JumpD? (PCD+4) : 32'd0;
-        WriteDataE <= 32'd0;
-        PCPlus4E <= 32'd0;
-        D1addE <= JALRD? (D1addD): JumpD? (D1addD) : 5'd0;
-        LoadControlE <= 3'd0;
+        RegWriteM <= JALRE ? 1'b1 : JumpE ? 1'b1 : 1'b0;
+        MemWriteM <= 1'd0;
+        MemReadM <= 1'd0;
+        ResultSrcM <= 2'd0;
+        ALUResultM <= JALRE? (PCE+4) : JumpE? (PCE+4) : 32'd0;
+        WriteDataM <= 32'd0;
+        PCPlus4M <= 32'd0;
+        D1addM <= JALRE? (D1addE): JumpE? (D1addE) : 5'd0;
+        LoadControlM <= 3'd0;
     end
     else begin
-        RegWriteE <= RegWriteD;
-        MemWriteE <= MemWriteD;
-        MemReadE <= MemReadD;
-        ResultSrcE <= ResultSrcD;
-        ALUResultE <= ALUResultnext;
-        WriteDataE <= FinalSrcB;
-        PCPlus4E <= PCPlus4D;
-        D1addE <= D1addD;
-        LoadControlE <= LoadControlD;
+        RegWriteM <= RegWriteE;
+        MemWriteM <= MemWriteE;
+        MemReadM <= MemReadD;
+        ResultSrcM <= ResultSrcE;
+        ALUResultM <= ALUResultnext;
+        WriteDataM <= Rs2FwdE;
+        PCPlus4M <= PCPlus4E;
+        D1addM <= D1addE;
+        LoadControlM <= LoadControlE;
     end
 
 end

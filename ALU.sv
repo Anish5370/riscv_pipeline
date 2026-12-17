@@ -2,7 +2,7 @@ module ALU #(parameter WIDTH = 32 )(input  logic [31:0] SrcA,
            input  logic [WIDTH-1:0] SrcB,
            input  logic [3:0]  ALUControl,
            output logic [WIDTH-1:0] ALUResult,
-           output logic Zero
+           output logic ZeroE
            );
 
 //ALUControl -
@@ -90,10 +90,10 @@ case(ALUControl)
     default: ALUResult = 32'bxxxx_xxxx_xxxx_xxxx_xxxx_xxxx_xxxx_xxxx;
 endcase
 if(ALUResult == 0) begin
-    Zero = 1'b1;
+    ZeroE = 1'b1;
 end
 else begin
-    Zero = 1'b0;
+    ZeroE = 1'b0;
 end
 end
 endmodule

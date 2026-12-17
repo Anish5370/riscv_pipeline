@@ -3,47 +3,47 @@ module MEM_stage(
     input clk, rst,
 
     //Control Signals
-    input RegWriteE,
-    input MemWriteE,
-    input MemReadE,
-    input [1:0] ResultSrcE,
-    input [2:0] LoadControlE,
+    input RegWriteM,
+    input MemWriteM,
+    input MemReadM,
+    input [1:0] ResultSrcM,
+    input [2:0] LoadControlM,
 
     //ALU Output Result and Address
-    input [31:0] ALUResultE,
-    input [31:0] WriteDataE,
+    input [31:0] ALUResultM,
+    input [31:0] WriteDataM,
 
     //Destination register address
-    input [4:0]  D1addE,
+    input [4:0]  D1addM,
 
     //PC plus 4 increment
-    input [31:0] PCPlus4E,
+    input [31:0] PCPlus4M,
     //Forwarding ALU Results
-    output logic [31:0] ALUResultForward,
+    output logic [31:0] ForwardDataM,
 
     //Pipeline Registers
-    output reg [31:0] ReadResultM,
-    output reg [31:0] ALUResultM,
-    output reg [4:0] D1addM,
-    output reg [1:0] ResultSrcM,
-    output reg RegWriteM,
-    output reg [31:0] PCPlus4M,
-    output reg [2:0] LoadControlM 
+    output reg [31:0] ReadDataW,
+    output reg [31:0] ALUResultW,
+    output reg [4:0] D1addW,
+    output reg [1:0] ResultSrcW,
+    output reg RegWriteW,
+    output reg [31:0] PCPlus4W,
+    output reg [2:0]  LoadControlW
 );
 
 //Nets
-logic [31:0] ReadResult;
-logic [7:0] ReadResult_1byte;
-logic [15:0] ReadResult_2byte;
-logic [31:0] ReadResult_2;
+logic [31:0] ReadDataM;
+logic [7:0] ReadDataM_1byte;
+logic [15:0] LoadDataMbyte;
+logic [31:0] LoadDataM;
 
 //Data Memory
 dmem u_dmem(
     .clk(clk),
-    .we(MemWriteE),
-    .rd(ReadResult),
-    .a(ALUResultE),
-    .wd(WriteDataE)
+    .we(MemWriteM),
+    .rd(ReadDataM),
+    .a(ALUResultM),
+    .wd(WriteDataM)
     );
 
 
@@ -51,76 +51,76 @@ dmem u_dmem(
 //Latch the Pipeline Registers
 always@(posedge clk or posedge rst) begin
     if(rst) begin
-        ALUResultM <= 32'd0;
-        D1addM <= 5'd0;
-        ResultSrcM <= 2'd0;
-        PCPlus4M <= 32'd0;
-        RegWriteM <= 1'd0;
-        LoadControlM <= 3'd0;
+        ALUResultW <= 32'd0;
+        D1addW <= 5'd0;
+        ResultSrcW <= 2'd0;
+        PCPlus4W <= 32'd0;
+        RegWriteW <= 1'd0;
+        LoadControlW <= 3'd0;
     end
     else begin
         
-        ALUResultM <= ALUResultE;
-        D1addM <= D1addE;
-        ResultSrcM <= ResultSrcE;
-        PCPlus4M <= PCPlus4E;
-        RegWriteM <= RegWriteE;
-        LoadControlM <= LoadControlE;
+        ALUResultW <= ALUResultM;
+        D1addW <= D1addM;
+        ResultSrcW <= ResultSrcM;
+        PCPlus4W <= PCPlus4M;
+        RegWriteW <= RegWriteM;
+        LoadControlW <= LoadControlM;
 
     end
 end
 
 always_comb begin : MEM_FORWARD
-    case(LoadControlE)
+    case(LoadControlM)
         3'b000: begin //LB
-            case(ALUResultE[1:0])
-                2'b00:ReadResult_1byte = ReadResult[7:0];
-                2'b01:ReadResult_1byte = ReadResult[15:8];
-                2'b10:ReadResult_1byte = ReadResult[23:16];
-                2'b11:ReadResult_1byte = ReadResult[31:24];
+            case(ALUResultM[1:0])
+                2'b00:ReadDataM_1byte = ReadDataM[7:0];
+                2'b01:ReadDataM_1byte = ReadDataM[15:8];
+                2'b10:ReadDataM_1byte = ReadDataM[23:16];
+                2'b11:ReadDataM_1byte = ReadDataM[31:24];
             endcase
-            if(ReadResult_1byte[7] == 1) begin
-                ReadResult_2 = {24'hFFFFFF,ReadResult_1byte}; 
+            if(ReadDataM_1byte[7] == 1) begin
+                LoadDataM = {24'hFFFFFF,ReadDataM_1byte}; 
             end
             else begin
-                ReadResult_2 = {24'h000,ReadResult_1byte};
+                LoadDataM = {24'h000,ReadDataM_1byte};
             end
         end
         3'b001: begin //LH
-                case(ALUResultE[1])
-                    1'b0:ReadResult_2byte = ReadResult[15:0];
-                    1'b1:ReadResult_2byte = ReadResult[31:16];
+                case(ALUResultM[1])
+                    1'b0:LoadDataMbyte = ReadDataM[15:0];
+                    1'b1:LoadDataMbyte = ReadDataM[31:16];
                 endcase
-                if(ReadResult_2byte[15] == 1) begin
-                    ReadResult_2 = {16'hFFFF,ReadResult_2byte}; 
+                if(LoadDataMbyte[15] == 1) begin
+                    LoadDataM = {16'hFFFF,LoadDataMbyte}; 
                 end
                 else begin
-                    ReadResult_2 = {16'h00,ReadResult_2byte};
+                    LoadDataM = {16'h00,LoadDataMbyte};
                 end
         end
         3'b010: begin //LW
-            ReadResult_2 = ReadResult;
+            LoadDataM = ReadDataM;
         end
         3'b100: begin //LBU
-            case(ALUResultE[1:0])
-                2'b00:ReadResult_1byte = ReadResult[7:0];
-                2'b01:ReadResult_1byte = ReadResult[15:8];
-                2'b10:ReadResult_1byte = ReadResult[23:16];
-                2'b11:ReadResult_1byte = ReadResult[31:24];
+            case(ALUResultM[1:0])
+                2'b00:ReadDataM_1byte = ReadDataM[7:0];
+                2'b01:ReadDataM_1byte = ReadDataM[15:8];
+                2'b10:ReadDataM_1byte = ReadDataM[23:16];
+                2'b11:ReadDataM_1byte = ReadDataM[31:24];
             endcase
-                ReadResult_2 = {24'h000,ReadResult_1byte};
+                LoadDataM = {24'h000,ReadDataM_1byte};
         end        
         3'b101: begin //LHU
-                case(ALUResultE[1])
-                    1'b0:ReadResult_2byte = ReadResult[15:0];
-                    1'b1:ReadResult_2byte = ReadResult[31:16];
+                case(ALUResultM[1])
+                    1'b0:LoadDataMbyte = ReadDataM[15:0];
+                    1'b1:LoadDataMbyte = ReadDataM[31:16];
                 endcase
-                ReadResult_2 = {16'h00,ReadResult_2byte};
+                LoadDataM = {16'h00,LoadDataMbyte};
         end        
     endcase
-    ALUResultForward = ALUResultE;
+    ForwardDataM = ALUResultM;
 end
 
-assign ReadResultM = ReadResult_2;
+assign ReadDataW = LoadDataM;
 
 endmodule: MEM_stage

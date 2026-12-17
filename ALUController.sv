@@ -13,7 +13,7 @@ always_comb begin
 BranchNot = 0; // default; only overridden for B-type instructions
 case(ALUOp)
     2'b00: ALUControl = 4'b0000; // addition
-    2'b01: ALUControl = 4'b0100; // LUI: pass SrcB (U-type immediate) through ALU
+    2'b01: ALUControl = 4'b0100; // LUI: pass Rs2RegE (U-type immediate) through ALU
     2'b11: begin //B-type Instructions
         case(funct3)
             3'b000: begin 

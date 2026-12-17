@@ -3,39 +3,39 @@ module WB_stage(
     input clk, rst,
 
     //Control signals
-    input [1:0] ResultSrcM,
-    input RegWriteM,
+    input [1:0] ResultSrcW,
+    input RegWriteW,
 
     //Data inputs
-    input [31:0] ALUResultM,
-    input [31:0] ReadResultM,
-    input [31:0] PCPlus4M,
-    input [4:0] D1addM,
-    input [2:0] LoadControlM,
+    input [31:0] ALUResultW,
+    input [31:0] ReadDataW,
+    input [31:0] PCPlus4W,
+    input [4:0] D1addW,
+    input [2:0] LoadControlW,
 
     //Result
-    output logic [31:0] RegFileResultWB,
+    output logic [31:0] ResultW,
     output RegWriteWB,
     output [4:0] D1addWB
 );
 
 always_comb begin : REG_FILE_RESULT_WB
-    case(ResultSrcM)
-        2'b00: RegFileResultWB = ALUResultM;
-        2'b10: RegFileResultWB = PCPlus4M;
-        2'b01: case(LoadControlM)
-            3'b000: RegFileResultWB = {{24{ReadResultM[7]}},  ReadResultM[7:0]};   // LB  (sign-extend)
-            3'b001: RegFileResultWB = {{16{ReadResultM[15]}}, ReadResultM[15:0]};  // LH  (sign-extend)
-            3'b010: RegFileResultWB = ReadResultM;                                  // LW
-            3'b100: RegFileResultWB = {24'b0, ReadResultM[7:0]};                   // LBU (zero-extend)
-            3'b101: RegFileResultWB = {16'b0, ReadResultM[15:0]};                  // LHU (zero-extend)
-            default: RegFileResultWB = ReadResultM;
+    case(ResultSrcW)
+        2'b00: ResultW = ALUResultW;
+        2'b10: ResultW = PCPlus4W;
+        2'b01: case(LoadControlW)
+            3'b000: ResultW = {{24{ReadDataW[7]}},  ReadDataW[7:0]};   // LB  (sign-extend)
+            3'b001: ResultW = {{16{ReadDataW[15]}}, ReadDataW[15:0]};  // LH  (sign-extend)
+            3'b010: ResultW = ReadDataW;                                  // LW
+            3'b100: ResultW = {24'b0, ReadDataW[7:0]};                   // LBU (zero-extend)
+            3'b101: ResultW = {16'b0, ReadDataW[15:0]};                  // LHU (zero-extend)
+            default: ResultW = ReadDataW;
         endcase
-        default: RegFileResultWB = ALUResultM;
+        default: ResultW = ALUResultW;
     endcase
 end
 
-assign RegWriteWB = RegWriteM;
-assign D1addWB = D1addM;
+assign RegWriteWB = RegWriteW;
+assign D1addWB = D1addW;
 
 endmodule: WB_stage

@@ -12,9 +12,9 @@ top dut(.clk(clk), .rst(reset));
 
 // ── Probe points into the MEM stage ───────────────────────────────────────────
 // These signals are stable by negedge (pipeline-register outputs, set on posedge)
-wire        mem_we   = dut.u_riscv_pipeline.u_MEM_stage.MemWriteE;
-wire [31:0] mem_addr = dut.u_riscv_pipeline.u_MEM_stage.ALUResultE;
-wire [31:0] mem_wdat = dut.u_riscv_pipeline.u_MEM_stage.WriteDataE;
+wire        mem_we   = dut.u_riscv_pipeline.u_MEM_stage.MemWriteM;
+wire [31:0] mem_addr = dut.u_riscv_pipeline.u_MEM_stage.ALUResultM;
+wire [31:0] mem_wdat = dut.u_riscv_pipeline.u_MEM_stage.WriteDataM;
 
 // ── Test counters ─────────────────────────────────────────────────────────────
 int pass_count = 0;

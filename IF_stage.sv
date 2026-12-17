@@ -6,9 +6,9 @@ module IF_stage(
     input logic [31:0] PCTargetE,   //Calculated in execute stage
     
     //Pipeline registers
-    output reg [31:0] InstrF,
-    output reg [31:0] PCF2,
-    output reg [31:0] PCPlus4F,
+    output reg [31:0] InstrD,
+    output reg [31:0] PCD,
+    output reg [31:0] PCPlus4D,
 
     //Inputs from Hazard Unit
     input StallD,
@@ -17,8 +17,8 @@ module IF_stage(
 );
 
 wire [31:0] next_Instr;
-wire [31:0] PCF_next;
-wire [31:0] PC_inc;
+wire [31:0] PCNextF;
+wire [31:0] PCPlus4F;
 reg [31:0] PCF;
 
 //Instruction memory
@@ -28,28 +28,28 @@ imem u_imem (.a(PCF), .rd(next_Instr));
 //Static Branch prediction - Always not taken
 //FIXME: Add Branch Prediction buffer for Dynamic Branch Prediction
 //Incrementing the PC by 4
-adder pc_inc (.a(PCF),.b(4),.y(PC_inc));
+adder pc_inc (.a(PCF),.b(4),.y(PCPlus4F));
 
 
-mux2 PC_mux (.d0(PC_inc),.d1(PCTargetE),.s(PCSrcE),.y(PCF_next));
+mux2 PC_mux (.d0(PCPlus4F),.d1(PCTargetE),.s(PCSrcE),.y(PCNextF));
 
 //Latch the pipeline registers
 always @(posedge clk or posedge rst) begin
     if(rst) begin
-        InstrF <= 32'd0;
-        PCF2 <= 32'd0;
-        PCPlus4F <= 32'd0;
+        InstrD <= 32'd0;
+        PCD <= 32'd0;
+        PCPlus4D <= 32'd0;
     end
     else begin
         if(FlushD) begin
-            PCF2 <= 32'd0;
-            InstrF <= 32'd0;
-            PCPlus4F <= 32'd0;
+            PCD <= 32'd0;
+            InstrD <= 32'd0;
+            PCPlus4D <= 32'd0;
         end
         else if(!StallD) begin
-            PCF2 <= PCF;
-            InstrF <= next_Instr;
-            PCPlus4F <= PC_inc;
+            PCD <= PCF;
+            InstrD <= next_Instr;
+            PCPlus4D <= PCPlus4F;
         end
     end
 end
@@ -61,7 +61,7 @@ always @(posedge clk or posedge rst) begin
     end
     else begin
         if(!StallF) begin
-            PCF <= PCF_next;
+            PCF <= PCNextF;
         end 
     end
 end

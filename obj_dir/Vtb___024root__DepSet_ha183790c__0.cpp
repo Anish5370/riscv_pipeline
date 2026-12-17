@@ -57,17 +57,17 @@ VL_INLINE_OPT void Vtb___024root___nba_sequent__TOP__0(Vtb___024root* vlSelf) {
     __VdlySet__tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__u_dmem__DOT__RAM__v0 = 0;
     // Body
     __VdlySet__tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__u_dmem__DOT__RAM__v0 = 0U;
-    if (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) {
+    if (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) {
         __VdlyVal__tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__u_dmem__DOT__RAM__v0 
-            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE;
+            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM;
         __VdlyDim0__tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__u_dmem__DOT__RAM__v0 
-            = (0x3ffU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE 
+            = (0x3ffU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM 
                          >> 2U));
         __VdlySet__tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__u_dmem__DOT__RAM__v0 = 1U;
     }
-    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult 
+    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM 
         = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__u_dmem__DOT__RAM
-        [(0x3ffU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE 
+        [(0x3ffU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM 
                     >> 2U))];
     if (__VdlySet__tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__u_dmem__DOT__RAM__v0) {
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__u_dmem__DOT__RAM[__VdlyDim0__tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__u_dmem__DOT__RAM__v0] 
@@ -100,222 +100,222 @@ VL_INLINE_OPT void Vtb___024root___nba_sequent__TOP__1(Vtb___024root* vlSelf) {
     // Body
     __VdlySet__tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_regfile__DOT__reg_mem__v0 = 0U;
     __VdlySet__tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_regfile__DOT__reg_mem__v1 = 0U;
-    if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteM) 
-         & (0U != (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM)))) {
+    if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteW) 
+         & (0U != (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addW)))) {
         __VdlyVal__tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_regfile__DOT__reg_mem__v0 
-            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegFileResultWB;
+            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultW;
         __VdlyDim0__tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_regfile__DOT__reg_mem__v0 
-            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM;
+            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addW;
         __VdlySet__tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_regfile__DOT__reg_mem__v0 = 1U;
     }
     if (vlSelfRef.tb__DOT__reset) {
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_regfile__DOT__unnamedblk1__DOT__i = 0x20U;
         __VdlySet__tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_regfile__DOT__reg_mem__v1 = 1U;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlD = 0U;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S1addD = 0U;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S2addD = 0U;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__Imm_valueD = 0U;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlE = 0U;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S1addE = 0U;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S2addE = 0U;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__Imm_valueE = 0U;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcW = 0U;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4W = 0U;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlW = 0U;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultW = 0U;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__SrcA = 0U;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__Rs2RegE = 0U;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM = 0U;
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcM = 0U;
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4M = 0U;
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlM = 0U;
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM = 0U;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__SrcA = 0U;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__SrcB = 0U;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE = 0U;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addW = 0U;
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcE = 0U;
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4E = 0U;
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlE = 0U;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE = 0U;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCE = 0U;
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM = 0U;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcD = 0U;
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4D = 0U;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlD = 0U;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCD = 0U;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addE = 0U;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4F = 0U;
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCF = 0U;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addD = 0U;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF = 0U;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addE = 0U;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD = 0U;
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_IF_stage__DOT__PCF = 0U;
     } else {
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcM 
-            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcE;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4M 
-            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4E;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlM 
-            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlE;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM 
-            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcW 
+            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcM;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4W 
+            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4M;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlW 
+            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlM;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultW 
+            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM;
         if (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushE) {
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlD = 0U;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S1addD = 0U;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S2addD = 0U;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__Imm_valueD = 0U;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlE = 0U;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S1addE = 0U;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S2addE = 0U;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__Imm_valueE = 0U;
             vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__SrcA = 0U;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__SrcB = 0U;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM 
-                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addE;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE = 0U;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__Rs2RegE = 0U;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addW 
+                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM = 0U;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcM = 0U;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4M = 0U;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlM = 0U;
+            if (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__JALRE) {
+                vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM 
+                    = ((IData)(4U) + vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCE);
+                vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM 
+                    = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addE;
+            } else if (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__JumpE) {
+                vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM 
+                    = ((IData)(4U) + vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCE);
+                vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM 
+                    = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addE;
+            } else {
+                vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM = 0U;
+                vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM = 0U;
+            }
             vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcE = 0U;
             vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4E = 0U;
             vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlE = 0U;
-            if (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__JALRD) {
-                vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE 
-                    = ((IData)(4U) + vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCD);
-                vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addE 
-                    = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addD;
-            } else if (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__JumpD) {
-                vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE 
-                    = ((IData)(4U) + vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCD);
-                vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addE 
-                    = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addD;
-            } else {
-                vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE = 0U;
-                vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addE = 0U;
-            }
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcD = 0U;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4D = 0U;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlD = 0U;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCD = 0U;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addD = 0U;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCE = 0U;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addE = 0U;
         } else {
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlD 
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlE 
                 = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__ALUControl;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S1addD 
-                = (0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S1addE 
+                = (0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                             >> 0xfU));
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S2addD 
-                = (0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S2addE 
+                = (0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                             >> 0x14U));
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__Imm_valueD 
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__Imm_valueE 
                 = ((0x1000U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls))
                     ? ((0x800U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls))
                         ? 0U : ((0x400U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls))
                                  ? 0U : (0xfffff000U 
-                                         & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF)))
+                                         & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD)))
                     : ((0x800U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls))
                         ? ((0x400U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls))
-                            ? (((- (IData)((vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                            ? (((- (IData)((vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                                             >> 0x1fU))) 
                                 << 0x14U) | (((0xff000U 
-                                               & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF) 
+                                               & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD) 
                                               | (0x800U 
-                                                 & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                                                 & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                                                     >> 9U))) 
                                              | (0x7feU 
-                                                & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                                                & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                                                    >> 0x14U))))
-                            : (((- (IData)((vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                            : (((- (IData)((vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                                             >> 0x1fU))) 
                                 << 0xcU) | ((0x800U 
-                                             & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                                             & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                                                 << 4U)) 
                                             | ((0x7e0U 
-                                                & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                                                & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                                                    >> 0x14U)) 
                                                | (0x1eU 
-                                                  & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                                                  & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                                                      >> 7U))))))
                         : ((0x400U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls))
-                            ? (((- (IData)((vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                            ? (((- (IData)((vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                                             >> 0x1fU))) 
                                 << 0xcU) | ((0xfe0U 
-                                             & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                                             & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                                                 >> 0x14U)) 
                                             | (0x1fU 
-                                               & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                                               & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                                                   >> 7U))))
-                            : (((- (IData)((vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                            : (((- (IData)((vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                                             >> 0x1fU))) 
-                                << 0xcU) | (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                                << 0xcU) | (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                                             >> 0x14U)))));
             vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__SrcA 
-                = ((((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteM) 
-                     & (0U != (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM))) 
-                    & ((0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
-                                 >> 0xfU)) == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM)))
-                    ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegFileResultWB
+                = ((((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteW) 
+                     & (0U != (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addW))) 
+                    & ((0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
+                                 >> 0xfU)) == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addW)))
+                    ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultW
                     : vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_regfile__DOT__reg_mem
-                   [(0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                   [(0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                               >> 0xfU))]);
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__SrcB 
-                = ((((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteM) 
-                     & (0U != (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM))) 
-                    & ((0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
-                                 >> 0x14U)) == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM)))
-                    ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegFileResultWB
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__Rs2RegE 
+                = ((((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteW) 
+                     & (0U != (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addW))) 
+                    & ((0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
+                                 >> 0x14U)) == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addW)))
+                    ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultW
                     : vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_regfile__DOT__reg_mem
-                   [(0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                   [(0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                               >> 0x14U))]);
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM 
-                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addE;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE 
-                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__FinalSrcB;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addW 
+                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM 
+                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__Rs2FwdE;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcM 
+                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcE;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4M 
+                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4E;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlM 
+                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlE;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM 
+                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__ALUResultnext;
             vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcE 
-                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcD;
+                = (3U & ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls) 
+                         >> 5U));
             vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4E 
                 = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4D;
             vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlE 
-                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlD;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE 
-                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__ALUResultnext;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcD 
-                = (3U & ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls) 
-                         >> 5U));
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4D 
-                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4F;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlD 
-                = (7U & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                = (7U & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                          >> 0xcU));
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCD 
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCE 
                 = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCF;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM 
+                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addE;
             vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addE 
-                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addD;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addD 
-                = (0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                = (0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                             >> 7U));
         }
         if (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushD) {
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4F = 0U;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4D = 0U;
             vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCF = 0U;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF = 0U;
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD = 0U;
         } else if ((1U & (~ (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__StallD)))) {
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4F 
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4D 
                 = ((IData)(4U) + vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_IF_stage__DOT__PCF);
             vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCF 
                 = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_IF_stage__DOT__PCF;
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                 = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_IF_stage__DOT__u_imem__DOT__RAM
                 [(0x3ffU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_IF_stage__DOT__PCF 
                             >> 2U))];
         }
         if ((1U & (~ (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__StallF)))) {
             vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_IF_stage__DOT__PCF 
-                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_IF_stage__DOT__PCF_next;
+                = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_IF_stage__DOT__PCNextF;
         }
     }
-    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__BranchNotD 
+    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__BranchNotE 
         = ((1U & (~ (IData)(vlSelfRef.tb__DOT__reset))) 
            && ((1U & (~ (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushE))) 
                && (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__BranchNot)));
-    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__BranchD 
+    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__BranchE 
         = ((1U & (~ (IData)(vlSelfRef.tb__DOT__reset))) 
            && ((1U & (~ (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushE))) 
                && (1U & ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls) 
                          >> 4U))));
-    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemReadE 
+    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemReadM 
         = ((1U & (~ (IData)(vlSelfRef.tb__DOT__reset))) 
            && ((1U & (~ (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushE))) 
                && (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemReadD)));
-    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUSrcD 
+    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUSrcE 
         = ((1U & (~ (IData)(vlSelfRef.tb__DOT__reset))) 
            && ((1U & (~ (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushE))) 
                && (1U & ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls) 
                          >> 9U))));
-    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE 
+    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM 
         = ((1U & (~ (IData)(vlSelfRef.tb__DOT__reset))) 
            && ((1U & (~ (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushE))) 
-               && (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteD)));
+               && (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE)));
     if (__VdlySet__tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_regfile__DOT__reg_mem__v0) {
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_regfile__DOT__reg_mem[__VdlyDim0__tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_regfile__DOT__reg_mem__v0] 
             = __VdlyVal__tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_regfile__DOT__reg_mem__v0;
@@ -354,69 +354,69 @@ VL_INLINE_OPT void Vtb___024root___nba_sequent__TOP__1(Vtb___024root* vlSelf) {
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_regfile__DOT__reg_mem[0x1eU] = 0U;
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_regfile__DOT__reg_mem[0x1fU] = 0U;
     }
-    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteM 
+    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteW 
         = ((1U & (~ (IData)(vlSelfRef.tb__DOT__reset))) 
-           && (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteE));
-    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteD 
+           && (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteM));
+    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE 
         = ((1U & (~ (IData)(vlSelfRef.tb__DOT__reset))) 
            && ((1U & (~ (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushE))) 
                && (1U & ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls) 
                          >> 8U))));
-    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteE 
+    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteM 
         = ((1U & (~ (IData)(vlSelfRef.tb__DOT__reset))) 
            && ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushE)
-                ? ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__JALRD) 
-                   | (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__JumpD))
-                : (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteD)));
+                ? ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__JALRE) 
+                   | (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__JumpE))
+                : (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteE)));
     if ((1U & (~ (IData)(vlSelfRef.tb__DOT__reset)))) {
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemReadD 
             = ((1U & (~ (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushE))) 
                && (1U & ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls) 
                          >> 7U)));
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteD 
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteE 
             = ((1U & (~ (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushE))) 
                && (1U & ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls) 
                          >> 0xdU)));
     }
     vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ForwardSrcA 
-        = ((((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addE) 
-             == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S1addD)) 
-            & ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteE) 
-               & (0U != (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S1addD))))
-            ? 1U : ((((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM) 
-                      == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S1addD)) 
-                     & ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteM) 
-                        & (0U != (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S1addD))))
+        = ((((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM) 
+             == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S1addE)) 
+            & ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteM) 
+               & (0U != (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S1addE))))
+            ? 1U : ((((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addW) 
+                      == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S1addE)) 
+                     & ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteW) 
+                        & (0U != (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S1addE))))
                      ? 2U : 0U));
     vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ForwardSrcB 
-        = ((((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addE) 
-             == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S2addD)) 
-            & ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteE) 
-               & (0U != (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S2addD))))
-            ? 1U : ((((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM) 
-                      == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S2addD)) 
-                     & ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteM) 
-                        & (0U != (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S2addD))))
+        = ((((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM) 
+             == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S2addE)) 
+            & ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteM) 
+               & (0U != (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S2addE))))
+            ? 1U : ((((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addW) 
+                      == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S2addE)) 
+                     & ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegWriteW) 
+                        & (0U != (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__S2addE))))
                      ? 2U : 0U));
-    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__JALRD 
+    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__JALRE 
         = ((1U & (~ (IData)(vlSelfRef.tb__DOT__reset))) 
            && ((1U & (~ (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushE))) 
                && (1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls))));
-    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__JumpD 
+    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__JumpE 
         = ((1U & (~ (IData)(vlSelfRef.tb__DOT__reset))) 
            && ((1U & (~ (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushE))) 
                && (1U & ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls) 
                          >> 1U))));
     vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__StallD = 0U;
-    __Vtableidx1 = (0x7fU & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF);
+    __Vtableidx1 = (0x7fU & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD);
     vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls 
         = Vtb__ConstPool__TABLE_h1d2a53c5_0[__Vtableidx1];
     __Vtableidx2 = (((((IData)((0x40000020U == (0x40000020U 
-                                                & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF)))
+                                                & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD)))
                         ? 1U : 0U) << 6U) | (0x20U 
-                                             & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                                             & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                                                 >> 0x19U))) 
-                    | ((0x1cU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
+                    | ((0x1cU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
                                  >> 0xaU)) | (3U & 
                                               ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_ID_stage__DOT__u_control__DOT__main_ctlr__DOT__controls) 
                                                >> 2U))));
@@ -427,11 +427,11 @@ VL_INLINE_OPT void Vtb___024root___nba_sequent__TOP__1(Vtb___024root* vlSelf) {
             = Vtb__ConstPool__TABLE_h07e842bb_0[__Vtableidx2];
     }
     vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__StallF = 0U;
-    if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcE) 
-         & (((0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
-                       >> 0xfU)) == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM)) 
-            | ((0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrF 
-                         >> 0x14U)) == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addM))))) {
+    if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcM) 
+         & (((0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
+                       >> 0xfU)) == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addW)) 
+            | ((0x1fU & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__InstrD 
+                         >> 0x14U)) == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__D1addW))))) {
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__StallD = 1U;
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__StallF = 1U;
     }
@@ -442,120 +442,120 @@ VL_INLINE_OPT void Vtb___024root___nba_comb__TOP__0(Vtb___024root* vlSelf) {
     Vtb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
-    if ((0U == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlE))) {
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_1byte 
-            = (0xffU & ((2U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE)
-                         ? ((1U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE)
-                             ? (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult 
-                                >> 0x18U) : (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult 
+    if ((0U == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlM))) {
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM_1byte 
+            = (0xffU & ((2U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM)
+                         ? ((1U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM)
+                             ? (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM 
+                                >> 0x18U) : (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM 
                                              >> 0x10U))
-                         : ((1U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE)
-                             ? (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult 
-                                >> 8U) : vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult)));
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2 
-            = ((0x80U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_1byte))
-                ? (0xffffff00U | (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_1byte))
-                : (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_1byte));
-    } else if ((1U == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlE))) {
-        if ((2U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE)) {
-            if ((2U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE)) {
-                vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2byte 
-                    = (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult 
+                         : ((1U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM)
+                             ? (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM 
+                                >> 8U) : vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM)));
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataM 
+            = ((0x80U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM_1byte))
+                ? (0xffffff00U | (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM_1byte))
+                : (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM_1byte));
+    } else if ((1U == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlM))) {
+        if ((2U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM)) {
+            if ((2U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM)) {
+                vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataMbyte 
+                    = (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM 
                        >> 0x10U);
             }
         } else {
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2byte 
-                = (0xffffU & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult);
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataMbyte 
+                = (0xffffU & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM);
         }
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2 
-            = ((0x8000U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2byte))
-                ? (0xffff0000U | (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2byte))
-                : (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2byte));
-    } else if ((2U == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlE))) {
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2 
-            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult;
-    } else if ((4U == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlE))) {
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_1byte 
-            = (0xffU & ((2U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE)
-                         ? ((1U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE)
-                             ? (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult 
-                                >> 0x18U) : (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult 
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataM 
+            = ((0x8000U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataMbyte))
+                ? (0xffff0000U | (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataMbyte))
+                : (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataMbyte));
+    } else if ((2U == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlM))) {
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataM 
+            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM;
+    } else if ((4U == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlM))) {
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM_1byte 
+            = (0xffU & ((2U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM)
+                         ? ((1U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM)
+                             ? (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM 
+                                >> 0x18U) : (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM 
                                              >> 0x10U))
-                         : ((1U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE)
-                             ? (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult 
-                                >> 8U) : vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult)));
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2 
-            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_1byte;
-    } else if ((5U == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlE))) {
-        if ((2U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE)) {
-            if ((2U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE)) {
-                vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2byte 
-                    = (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult 
+                         : ((1U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM)
+                             ? (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM 
+                                >> 8U) : vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM)));
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataM 
+            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM_1byte;
+    } else if ((5U == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlM))) {
+        if ((2U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM)) {
+            if ((2U & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM)) {
+                vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataMbyte 
+                    = (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM 
                        >> 0x10U);
             }
         } else {
-            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2byte 
-                = (0xffffU & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult);
+            vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataMbyte 
+                = (0xffffU & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadDataM);
         }
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2 
-            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2byte;
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataM 
+            = vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataMbyte;
     }
-    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegFileResultWB 
-        = ((0U == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcM))
-            ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM
-            : ((2U == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcM))
-                ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4M
-                : ((1U == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcM))
-                    ? ((4U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlM))
-                        ? ((2U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlM))
-                            ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2
-                            : ((1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlM))
-                                ? (0xffffU & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2)
-                                : (0xffU & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2)))
-                        : ((2U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlM))
-                            ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2
-                            : ((1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlM))
+    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultW 
+        = ((0U == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcW))
+            ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultW
+            : ((2U == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcW))
+                ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCPlus4W
+                : ((1U == (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultSrcW))
+                    ? ((4U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlW))
+                        ? ((2U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlW))
+                            ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataM
+                            : ((1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlW))
+                                ? (0xffffU & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataM)
+                                : (0xffU & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataM)))
+                        : ((2U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlW))
+                            ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataM
+                            : ((1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__LoadControlW))
                                 ? (((- (IData)((1U 
-                                                & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2 
+                                                & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataM 
                                                    >> 0xfU)))) 
                                     << 0x10U) | (0xffffU 
-                                                 & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2))
+                                                 & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataM))
                                 : (((- (IData)((1U 
-                                                & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2 
+                                                & (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataM 
                                                    >> 7U)))) 
                                     << 8U) | (0xffU 
-                                              & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__ReadResult_2)))))
-                    : vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM)));
+                                              & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_MEM_stage__DOT__LoadDataM)))))
+                    : vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultW)));
     vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__a_add 
         = ((2U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ForwardSrcA))
-            ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegFileResultWB
+            ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultW
             : ((1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ForwardSrcA))
-                ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE
+                ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM
                 : vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__SrcA));
-    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__FinalSrcB 
+    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__Rs2FwdE 
         = ((2U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ForwardSrcB))
-            ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__RegFileResultWB
+            ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ResultW
             : ((1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ForwardSrcB))
-                ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE
-                : vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__SrcB));
+                ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM
+                : vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__Rs2RegE));
     vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__b_add 
-        = ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUSrcD)
-            ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__Imm_valueD
-            : vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__FinalSrcB);
+        = ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUSrcE)
+            ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__Imm_valueE
+            : vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__Rs2FwdE);
     vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__c_sub 
         = (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__a_add 
            - vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__b_add);
     vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__ALUResultnext 
-        = ((8U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlD))
-            ? ((4U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlD))
-                ? 0U : ((2U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlD))
-                         ? ((1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlD))
+        = ((8U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlE))
+            ? ((4U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlE))
+                ? 0U : ((2U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlE))
+                         ? ((1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlE))
                              ? ((vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__c_sub 
                                  >> 0x1fU) ? 0U : 1U)
                              : ((vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__a_add 
                                  < vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__b_add)
                                  ? 1U : 0U)) : ((1U 
-                                                 & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlD))
+                                                 & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlE))
                                                  ? 
                                                 VL_SHIFTRS_III(32,32,5, vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__a_add, 
                                                                (0x1fU 
@@ -565,45 +565,45 @@ VL_INLINE_OPT void Vtb___024root___nba_comb__TOP__0(Vtb___024root* vlSelf) {
                                                  >> 
                                                  (0x1fU 
                                                   & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__b_add)))))
-            : ((4U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlD))
-                ? ((2U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlD))
-                    ? ((1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlD))
+            : ((4U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlE))
+                ? ((2U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlE))
+                    ? ((1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlE))
                         ? (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__a_add 
                            ^ vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__b_add)
                         : (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__a_add 
                            << (0x1fU & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__b_add)))
-                    : ((1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlD))
+                    : ((1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlE))
                         ? (VL_LTS_III(32, vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__a_add, vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__b_add)
                             ? 1U : 0U) : vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__b_add))
-                : ((2U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlD))
-                    ? ((1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlD))
+                : ((2U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlE))
+                    ? ((1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlE))
                         ? (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__a_add 
                            | vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__b_add)
                         : (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__a_add 
                            & vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__b_add))
-                    : ((1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlD))
+                    : ((1U & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUControlE))
                         ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__c_sub
                         : (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__a_add 
                            + vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__u_ALU__DOT__b_add)))));
-    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__Zero 
+    vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__ZeroE 
         = (0U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__ALUResultnext);
     vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCSrcE 
-        = ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__JumpD) 
-           | (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__BranchNotD) 
-               ^ (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__Zero)) 
-              & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__BranchD)));
+        = ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__JumpE) 
+           | (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__BranchNotE) 
+               ^ (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__ZeroE)) 
+              & (IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__BranchE)));
     vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushD = 0U;
     vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushE = 0U;
     if (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCSrcE) {
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushD = 1U;
         vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__FlushE = 1U;
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_IF_stage__DOT__PCF_next 
-            = ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__JALRD)
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_IF_stage__DOT__PCNextF 
+            = ((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__JALRE)
                 ? vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_EX_stage__DOT__ALUResultnext
-                : (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__Imm_valueD 
-                   + vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCD));
+                : (vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__Imm_valueE 
+                   + vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__PCE));
     } else {
-        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_IF_stage__DOT__PCF_next 
+        vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_IF_stage__DOT__PCNextF 
             = ((IData)(4U) + vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__u_IF_stage__DOT__PCF);
     }
 }

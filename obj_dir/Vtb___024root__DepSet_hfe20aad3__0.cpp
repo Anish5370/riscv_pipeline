@@ -292,9 +292,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__0__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -302,7 +302,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__0__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -372,9 +372,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__1__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -382,7 +382,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__1__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -452,9 +452,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__2__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -462,7 +462,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__2__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -532,9 +532,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__3__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -542,7 +542,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__3__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -612,9 +612,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__4__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -622,7 +622,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__4__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -692,9 +692,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__5__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -702,7 +702,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__5__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -772,9 +772,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__6__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -782,7 +782,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__6__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -852,9 +852,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__7__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -862,7 +862,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__7__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -932,9 +932,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__8__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -942,7 +942,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__8__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -1012,9 +1012,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__9__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -1022,7 +1022,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__9__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -1092,9 +1092,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__10__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -1102,7 +1102,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__10__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -1172,9 +1172,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__11__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -1182,7 +1182,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__11__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -1252,9 +1252,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__12__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -1262,7 +1262,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__12__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -1332,9 +1332,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__13__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -1342,7 +1342,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__13__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -1412,9 +1412,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__14__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -1422,7 +1422,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__14__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -1492,9 +1492,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__15__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -1502,7 +1502,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__15__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -1572,9 +1572,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__16__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -1582,7 +1582,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__16__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -1652,9 +1652,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__17__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -1662,7 +1662,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__17__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -1732,9 +1732,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__18__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -1742,7 +1742,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__18__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -1812,9 +1812,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__19__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -1822,7 +1822,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__19__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -1892,9 +1892,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__20__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -1902,7 +1902,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__20__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -1972,9 +1972,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__21__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -1982,7 +1982,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__21__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
@@ -2052,9 +2052,9 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                                                                  "@(negedge tb.clk)", 
                                                                  "tb.sv", 
                                                                  47);
-            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteE) 
-                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultE))) {
-                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE)) {
+            if (((IData)(vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__MemWriteM) 
+                 & (0x64U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__ALUResultM))) {
+                if ((0x19U == vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM)) {
                     VL_WRITEF_NX("PASS     %@\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__22__test_name));
                     vlSelfRef.tb__DOT__pass_count = 
@@ -2062,7 +2062,7 @@ VL_INLINE_OPT VlCoroutine Vtb___024root___eval_initial__TOP__Vtiming__0(Vtb___02
                 } else {
                     VL_WRITEF_NX("FAIL     %@  (wrote %0# to addr 100, expected 25)\n",0,
                                  -1,&(__Vtask_tb__DOT__run_test__22__test_name),
-                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataE);
+                                 32,vlSelfRef.tb__DOT__dut__DOT__u_riscv_pipeline__DOT__WriteDataM);
                     vlSelfRef.tb__DOT__fail_count = 
                         ((IData)(1U) + vlSelfRef.tb__DOT__fail_count);
                 }
